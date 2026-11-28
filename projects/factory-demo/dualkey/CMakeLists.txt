@@ -83,7 +83,7 @@ idf_component_register(
     PRIV_INCLUDE_DIRS ${priv_includes}
     EMBED_FILES ${embed_files}
     PRIV_REQUIRES eh_agent driver esp_adc esp_wifi esp_netif esp_event esp_http_server
-        esp_timer esp_pm esp_hid bt nvs_flash json lwip freertos
+        esp_timer esp_pm esp_hid bt usb nvs_flash json lwip freertos
         espressif__tinyusb espressif__button espressif__led_strip espressif__led_indicator
         lijunru-hub__keyboard_rgb_matrix
 )
