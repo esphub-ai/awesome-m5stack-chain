@@ -1,0 +1,6 @@
+dependencies:
+  espressif/led_indicator: ^1.0.0
+  espressif/tinyusb: ^0.18.0~2
+  espressif/button: ">=4.0.0"
+  espressif/led_strip: ^2.5.3
+  lijunru-hub/keyboard_rgb_matrix: "^0.1.2"
