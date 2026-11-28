@@ -1,0 +1,13 @@
+{
+  "id": "54214416-3177-45fb-914a-e4a2413eb5f7",
+  "name": "Chain DualKey Factory Demo",
+  "description": "Run the official M5Stack Chain DualKey firmware with dual mechanical key USB/BLE HID, RGB matrix lighting, M5Chain bus scanner, and built-in WebSocket configuration portal.",
+  "boards": [
+    "m5stack/chain-dualkey"
+  ],
+  "upstream": "https://github.com/m5stack/M5DualKey-UserDemo/tree/6f8e3cca24f2537b3dc5252df8064db9fd9a3264",
+  "tags": [
+    "factory"
+  ],
+  "author_id": "m5stack"
+}
