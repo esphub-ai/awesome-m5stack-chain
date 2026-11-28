@@ -1,0 +1,9 @@
+{
+  "id": "cf3057c5-02a1-4cbe-8a20-b712b6b8aff9",
+  "name": "Chain Captain Bar Graph",
+  "description": "Animate colored bars and peak markers on the onboard display. Change the palette or feed sensor readings into the plotted heights.",
+  "boards": [
+    "m5stack/chain-captain"
+  ],
+  "upstream": "https://github.com/m5stack/M5GFX/blob/28d47949bdc84f30881623476f555398e2194313/examples/Basic/BarGraph/BarGraph.ino"
+}

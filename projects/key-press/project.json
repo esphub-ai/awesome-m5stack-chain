@@ -1,0 +1,9 @@
+{
+  "id": "00d7ef8d-c65f-4407-aefb-c4c4034d0104",
+  "name": "Chain DualKey Key Press",
+  "description": "Read Key 1 and report press and release transitions over serial. Use it as the start of a hardware shortcut.",
+  "boards": [
+    "m5stack/chain-dualkey"
+  ],
+  "upstream": "https://docs.m5stack.com/en/arduino/chain_dualkey/program"
+}
