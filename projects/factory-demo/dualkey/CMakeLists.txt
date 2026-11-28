@@ -89,6 +89,11 @@ idf_component_register(
 )
 
 if(NOT CMAKE_BUILD_EARLY_EXPANSION)
+    target_compile_definitions(${COMPONENT_LIB} PRIVATE
+        KEYBOARD_BUTTON_VER_MAJOR=1
+        KEYBOARD_BUTTON_VER_MINOR=0
+        KEYBOARD_BUTTON_VER_PATCH=0
+    )
     target_compile_options(${COMPONENT_LIB} PRIVATE -Wno-unused-const-variable)
     idf_component_get_property(tusb_lib espressif__tinyusb COMPONENT_LIB)
     cmake_policy(SET CMP0079 NEW)
