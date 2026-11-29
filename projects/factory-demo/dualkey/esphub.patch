@@ -1,5 +1,5 @@
 diff --git a/main/main.cpp b/main/main.cpp
-index fb18226..9adacb0 100755
+index fb18226..849b36e 100755
 --- a/main/main.cpp
 +++ b/main/main.cpp
 @@ -33,6 +33,7 @@ extern "C" {
@@ -37,7 +37,7 @@ index fb18226..9adacb0 100755
      } else if (event_base == IP_EVENT && event_id == IP_EVENT_STA_GOT_IP) {
          ip_event_got_ip_t *event = (ip_event_got_ip_t *)event_data;
          ESP_LOGI(TAG, "got ip:" IPSTR, IP2STR(&event->ip_info.ip));
-@@ -257,67 +245,32 @@ static void wifi_start_ap_mode(void)
+@@ -257,67 +245,45 @@ static void wifi_start_ap_mode(void)
      start_webserver();
  }
  
@@ -113,24 +113,37 @@ index fb18226..9adacb0 100755
 +    if (!wifi_connected) {
 +        wifi_config_saved_t saved_config;
 +        if (wifi_config_load(&saved_config) == ESP_OK && strlen(saved_config.ssid) > 0) {
-+            ESP_LOGI(TAG, "Adopting saved WiFi config into EspHub, SSID: %s", saved_config.ssid);
-+            eh_wifi_join(saved_config.ssid, saved_config.password, false);
++            eh_wifi_config_t nets[EH_WIFI_MAX];
++            int n = eh_wifi_list(nets, EH_WIFI_MAX);
++            bool exists = false;
++            for (int i = 0; i < n && i < EH_WIFI_MAX; i++) {
++                if (strcmp(nets[i].ssid, saved_config.ssid) == 0 &&
++                    strcmp(nets[i].password, saved_config.password) == 0) {
++                    exists = true;
++                    break;
++                }
++            }
++            memset(nets, 0, sizeof(nets));
++            if (!exists) {
++                ESP_LOGI(TAG, "Adopting saved WiFi config into EspHub, SSID: %s", saved_config.ssid);
++                eh_wifi_add(saved_config.ssid, saved_config.password, false);
++            }
 +        }
      }
 +    (void)wifi_start_ap_mode;
  }
  
  // HTTP GET处理器 - 主页
-@@ -1081,6 +1034,8 @@ static esp_err_t websocket_handler(httpd_req_t *req)
+@@ -1081,6 +1047,8 @@ static esp_err_t websocket_handler(httpd_req_t *req)
                                  }
                              }
  
 +                            // Adopt credentials into EspHub as well
-+                            eh_wifi_join(wifi_cfg.ssid, wifi_cfg.password, false);
++                            eh_wifi_add(wifi_cfg.ssid, wifi_cfg.password, false);
                              // 保存配置
                              esp_err_t save_ret = wifi_config_save(&wifi_cfg);
                              if (save_ret == ESP_OK) {
-@@ -2159,13 +2114,8 @@ void app_main(void)
+@@ -2159,13 +2127,8 @@ void app_main(void)
          ESP_LOGI(TAG, "Status refresh queue created successfully");
      }
  
