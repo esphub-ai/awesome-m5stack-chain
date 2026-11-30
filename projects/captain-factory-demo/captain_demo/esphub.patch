@@ -101,7 +101,7 @@ index bde48e1..294ab0e 100644
  
  }  // namespace
 diff --git a/main/hal/hal_wifi.cpp b/main/hal/hal_wifi.cpp
-index d2e14a7..07915fb 100644
+index d2e14a7..b6934de 100644
 --- a/main/hal/hal_wifi.cpp
 +++ b/main/hal/hal_wifi.cpp
 @@ -7,6 +7,7 @@
@@ -162,50 +162,3 @@ index d2e14a7..07915fb 100644
          WifiManagerConfig config;
          config.ssid_prefix               = "Chain-Captain";
          config.language                  = "en-US";
-@@ -646,7 +676,8 @@ bool Hal::startWifiStation()
- 
- bool Hal::stopWifiStation()
- {
--    return wifiRuntime().stopStation();
-+    // EspHub: keep the station connected after Chain IoT closes so the Hub can still reach the app.
-+    return wifiRuntime().isInitialized();
- }
- 
- bool Hal::startWifiConfigAp()
-@@ -654,11 +685,19 @@ bool Hal::startWifiConfigAp()
-     if (!wifiRuntime().init()) {
-         return false;
-     }
--    return wifiRuntime().startConfigAp();
-+    if (wifiRuntime().startConfigAp()) {
-+        return true;
-+    }
-+    wifiRuntime().startStation();  // EspHub: stay online if the portal cannot start
-+    return false;
- }
- 
- bool Hal::stopWifiConfigAp()
- {
-+    // EspHub: leave the portal through the station path so the app rejoins its saved networks.
-+    if (wifiRuntime().startStation()) {
-+        return true;
-+    }
-     return wifiRuntime().stopConfigAp();
- }
- 
-diff --git a/main/main.cpp b/main/main.cpp
-index 26b6aa4..37c0569 100644
---- a/main/main.cpp
-+++ b/main/main.cpp
-@@ -21,6 +21,11 @@ extern "C" void app_main(void)
- 
-     GetHAL().init();
- 
-+    // EspHub: join the saved networks at boot so the Hub can reach the app for OTA and logs.
-+    if (!GetHAL().startWifiStation()) {
-+        mclog::tagWarn("main", "Wi-Fi station not started; use Settings > Wi-Fi to add a network");
-+    }
-+
-     uitk::ui_hal::on_delay([](std::uint32_t ms) { GetHAL().delay(ms); });
-     uitk::ui_hal::on_get_tick([]() { return GetHAL().millis(); });
- 
