@@ -84,6 +84,7 @@ if(NOT CMAKE_BUILD_EARLY_EXPANSION)
     set_source_files_properties("${demo}/main.cpp" PROPERTIES COMPILE_DEFINITIONS "app_main=captain_demo_main")
 
     set(includes
+        "${CMAKE_CURRENT_LIST_DIR}/include"
         "${demo}"
         "${mooncake}"
         "${mooncake_log}"
