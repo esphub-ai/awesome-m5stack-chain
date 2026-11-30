@@ -1,0 +1,9 @@
+# Versions match the upstream dependencies.lock.
+dependencies:
+  espressif/esp_codec_dev: "==1.6.2"
+  espressif/esp_lvgl_port: "==2.9.0"
+  espressif2022/bmi270: "==1.1.0~2"
+  lvgl/lvgl: "==9.5.0"
+  m5stack/m5ioe1: "==1.0.9"
+  m5stack/m5pm1: "==1.0.7"
+  joltwallet/littlefs: "==1.23.3"

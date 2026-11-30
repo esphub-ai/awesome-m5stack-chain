@@ -1,0 +1,211 @@
+diff --git a/main/hal/hal_fs.cpp b/main/hal/hal_fs.cpp
+index 42c69a6..a85dfcd 100644
+--- a/main/hal/hal_fs.cpp
++++ b/main/hal/hal_fs.cpp
+@@ -7,7 +7,7 @@
+ 
+ #include "hal_internal.h"
+ 
+-#include <esp_vfs_fat.h>
++#include <esp_littlefs.h>
+ #include <esp_log.h>
+ 
+ #include <cerrno>
+@@ -22,10 +22,10 @@ namespace {
+ 
+ constexpr char Tag[]              = "HAL-FS";
+ constexpr char StorageRoot[]      = "/storage";
+-constexpr char StoragePartition[] = "storage";
++// EspHub: the application data partition is LittleFS and is labelled "data".
++constexpr char StoragePartition[] = "data";
+ 
+-wl_handle_t wl_handle = WL_INVALID_HANDLE;
+-bool mounted          = false;
++bool mounted = false;
+ 
+ bool makeStoragePath(std::string_view relativePath, std::string& path)
+ {
+@@ -95,15 +95,16 @@ bool ensureDirectory(const std::string& path)
+ 
+ std::size_t fileSystemBytes(bool freeSpace)
+ {
+-    std::uint64_t totalBytes = 0;
+-    std::uint64_t freeBytes  = 0;
+-    const esp_err_t result   = esp_vfs_fat_info(StorageRoot, &totalBytes, &freeBytes);
++    std::size_t totalBytes = 0;
++    std::size_t usedBytes  = 0;
++    const esp_err_t result = esp_littlefs_info(StoragePartition, &totalBytes, &usedBytes);
+     if (result != ESP_OK) {
+         ESP_LOGW(Tag, "failed to query filesystem space: %s", esp_err_to_name(result));
+         return 0;
+     }
+ 
+-    const std::uint64_t bytes = freeSpace ? freeBytes : totalBytes;
++    const std::uint64_t freeBytes = usedBytes < totalBytes ? totalBytes - usedBytes : 0;
++    const std::uint64_t bytes     = freeSpace ? freeBytes : totalBytes;
+     if (bytes > std::numeric_limits<std::size_t>::max()) {
+         return std::numeric_limits<std::size_t>::max();
+     }
+@@ -120,23 +121,20 @@ esp_err_t fsInit()
+         return ESP_OK;
+     }
+ 
+-    const esp_vfs_fat_mount_config_t mountConfig = {
+-        .format_if_mount_failed   = true,
+-        .max_files                = 8,
+-        .allocation_unit_size     = CONFIG_WL_SECTOR_SIZE,
+-        .disk_status_check_enable = false,
+-        .use_one_fat              = false,
+-    };
++    esp_vfs_littlefs_conf_t mountConfig = {};
++    mountConfig.base_path              = StorageRoot;
++    mountConfig.partition_label        = StoragePartition;
++    mountConfig.format_if_mount_failed = true;
++    mountConfig.dont_mount             = false;
+ 
+-    const esp_err_t result = esp_vfs_fat_spiflash_mount_rw_wl(StorageRoot, StoragePartition, &mountConfig, &wl_handle);
++    const esp_err_t result = esp_vfs_littlefs_register(&mountConfig);
+     if (result != ESP_OK) {
+-        ESP_LOGE(Tag, "failed to mount FAT filesystem: %s", esp_err_to_name(result));
+-        wl_handle = WL_INVALID_HANDLE;
++        ESP_LOGE(Tag, "failed to mount LittleFS: %s", esp_err_to_name(result));
+         return result;
+     }
+ 
+     mounted = true;
+-    ESP_LOGI(Tag, "mounted FAT filesystem at %s (%u bytes free)", StorageRoot,
++    ESP_LOGI(Tag, "mounted LittleFS at %s (%u bytes free)", StorageRoot,
+              static_cast<unsigned>(fileSystemBytes(true)));
+     return ESP_OK;
+ }
+diff --git a/main/hal/hal_settings.cpp b/main/hal/hal_settings.cpp
+index bde48e1..294ab0e 100644
+--- a/main/hal/hal_settings.cpp
++++ b/main/hal/hal_settings.cpp
+@@ -126,15 +126,8 @@ std::string readString(nvs_handle_t handle, const char* key, const std::string&
+ 
+ esp_err_t initializeNvs()
+ {
+-    esp_err_t result = nvs_flash_init();
+-    if (result == ESP_ERR_NVS_NO_FREE_PAGES || result == ESP_ERR_NVS_NEW_VERSION_FOUND) {
+-        ESP_LOGW(Tag, "NVS requires recovery: %s", esp_err_to_name(result));
+-        result = nvs_flash_erase();
+-        if (result == ESP_OK) {
+-            result = nvs_flash_init();
+-        }
+-    }
+-    return result;
++    // EspHub already initialized NVS. Never erase it: it holds the device registration and saved networks.
++    return nvs_flash_init();
+ }
+ 
+ }  // namespace
+diff --git a/main/hal/hal_wifi.cpp b/main/hal/hal_wifi.cpp
+index d2e14a7..07915fb 100644
+--- a/main/hal/hal_wifi.cpp
++++ b/main/hal/hal_wifi.cpp
+@@ -7,6 +7,7 @@
+ 
+ #include "hal_internal.h"
+ 
++#include <eh_agent.h>
+ #include <esp_mac.h>
+ #include <esp_timer.h>
+ #include <mooncake_log.h>
+@@ -16,6 +17,7 @@
+ #include <cstdint>
+ #include <cstdio>
+ #include <cstdlib>
++#include <cstring>
+ #include <mutex>
+ #include <string>
+ 
+@@ -83,6 +85,32 @@ std::uint64_t sessionGenerationFromEvent(const std::string& data)
+     return static_cast<std::uint64_t>(session);
+ }
+ 
++// EspHub: copy the networks saved by EspHub (USB setup, hotspot, wifi_add) into SsidManager.
++// Add the oldest first so the most recently used network ends up at the front of the list.
++void importEspHubNetworks()
++{
++    eh_wifi_config_t networks[EH_WIFI_MAX];
++    const int saved = eh_wifi_list(networks, EH_WIFI_MAX);
++    const int count = saved < EH_WIFI_MAX ? saved : EH_WIFI_MAX;
++    auto& ssid_manager = SsidManager::GetInstance();
++    for (int i = count - 1; i >= 0; --i) {
++        if (networks[i].ssid[0] == '\0') {
++            continue;
++        }
++        bool exists = false;
++        for (const auto& item : ssid_manager.GetSsidList()) {
++            if (item.ssid == networks[i].ssid && item.password == networks[i].password) {
++                exists = true;
++                break;
++            }
++        }
++        if (!exists) {
++            ssid_manager.AddSsid(networks[i].ssid, networks[i].password);
++        }
++    }
++    std::memset(networks, 0, sizeof(networks));  // the copies contain passwords
++}
++
+ class WifiRuntime {
+ public:
+     bool init()
+@@ -96,6 +124,8 @@ public:
+             }
+         }
+ 
++        importEspHubNetworks();
++
+         WifiManagerConfig config;
+         config.ssid_prefix               = "Chain-Captain";
+         config.language                  = "en-US";
+@@ -646,7 +676,8 @@ bool Hal::startWifiStation()
+ 
+ bool Hal::stopWifiStation()
+ {
+-    return wifiRuntime().stopStation();
++    // EspHub: keep the station connected after Chain IoT closes so the Hub can still reach the app.
++    return wifiRuntime().isInitialized();
+ }
+ 
+ bool Hal::startWifiConfigAp()
+@@ -654,11 +685,19 @@ bool Hal::startWifiConfigAp()
+     if (!wifiRuntime().init()) {
+         return false;
+     }
+-    return wifiRuntime().startConfigAp();
++    if (wifiRuntime().startConfigAp()) {
++        return true;
++    }
++    wifiRuntime().startStation();  // EspHub: stay online if the portal cannot start
++    return false;
+ }
+ 
+ bool Hal::stopWifiConfigAp()
+ {
++    // EspHub: leave the portal through the station path so the app rejoins its saved networks.
++    if (wifiRuntime().startStation()) {
++        return true;
++    }
+     return wifiRuntime().stopConfigAp();
+ }
+ 
+diff --git a/main/main.cpp b/main/main.cpp
+index 26b6aa4..37c0569 100644
+--- a/main/main.cpp
++++ b/main/main.cpp
+@@ -21,6 +21,11 @@ extern "C" void app_main(void)
+ 
+     GetHAL().init();
+ 
++    // EspHub: join the saved networks at boot so the Hub can reach the app for OTA and logs.
++    if (!GetHAL().startWifiStation()) {
++        mclog::tagWarn("main", "Wi-Fi station not started; use Settings > Wi-Fi to add a network");
++    }
++
+     uitk::ui_hal::on_delay([](std::uint32_t ms) { GetHAL().delay(ms); });
+     uitk::ui_hal::on_get_tick([]() { return GetHAL().millis(); });
+ 

@@ -1,0 +1,13 @@
+{
+  "id": "b35ec437-8308-4f7f-b37b-3d306a325fe4",
+  "name": "Chain Captain Factory Demo",
+  "description": "Run the official M5Stack Chain Captain user demo: app launcher, Chain IoT bus explorer with EzData cloud sync, Pomodoro timer, IMU bubble level, IR remote copy, voice recorder, and settings with Wi-Fi portal, RTC, RGB and controls tests.",
+  "boards": [
+    "m5stack/chain-captain"
+  ],
+  "upstream": "https://github.com/m5stack/M5Chain-Captain-UserDemo/tree/d73c3b2b0201f832db9a2338b01147b0c45e0d42",
+  "tags": [
+    "factory"
+  ],
+  "author_id": "m5stack"
+}
