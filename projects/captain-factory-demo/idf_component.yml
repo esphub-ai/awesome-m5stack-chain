@@ -1,0 +1,3 @@
+dependencies:
+  captain_demo:
+    path: "${EH_PROJECT_DIR}/captain_demo"
