@@ -1,0 +1,20 @@
+{
+  "id": "ce20f14b-c169-4f1c-af8a-733e75947dc9",
+  "name": "Chain Candle",
+  "description": "Light a candle on the Chain RGB matrix with the DualKey button, adjust flame height with Chain Angle, and blow near Chain Mic to make it sway.",
+  "boards": [
+    "m5stack/chain-dualkey"
+  ],
+  "tags": [
+    "interactive"
+  ],
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/flame-sizes.png"
+    }
+  ]
+}
