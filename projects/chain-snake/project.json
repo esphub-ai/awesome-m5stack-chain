@@ -1,0 +1,11 @@
+{
+  "id": "36aed920-316c-40ad-bd20-6156c71e0301",
+  "name": "Chain Snake",
+  "description": "Play Snake on an 8×8 Chain RGB matrix using the two DualKey buttons to steer, with optional Chain Buzzer sound effects.",
+  "boards": [
+    "m5stack/chain-dualkey"
+  ],
+  "tags": [
+    "game"
+  ]
+}
