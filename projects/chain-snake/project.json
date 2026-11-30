@@ -7,5 +7,14 @@
   ],
   "tags": [
     "game"
+  ],
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/gameplay.png"
+    }
   ]
 }
