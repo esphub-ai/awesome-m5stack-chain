@@ -1,0 +1,5 @@
+dependencies:
+  m5chain:
+    git: https://github.com/m5stack/M5DualKey-UserDemo.git
+    path: components/m5chain
+    version: 6f8e3cca24f2537b3dc5252df8064db9fd9a3264
