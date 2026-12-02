@@ -16,12 +16,17 @@ constexpr char tag[] = "page_turner";
 constexpr gpio_num_t keys[] = {GPIO_NUM_0, GPIO_NUM_17};
 constexpr gpio_num_t ledData = GPIO_NUM_21, ledPower = GPIO_NUM_40;
 // The sdcard-reader protocol: "EHPT", version, command, sequence (LE16).
-// Answers add one status byte: 0 nothing to turn, 1 turned, 2 hello reply.
+// Answers add one status byte: 0 nothing to turn, 1 turned, 2 hello reply,
+// 3 accepted. A page command is answered 3 once queued, then 1 or 0 when done.
 constexpr uint16_t readerPort = 47391, localPort = 47392;
 constexpr uint8_t version = 1;
+constexpr int acceptedStatus = 3;
 // Broadcasts are not acknowledged by Wi-Fi, so repeat until the reader answers.
 constexpr int64_t resendAt[] = {0, 80, 250, 600};
 constexpr int64_t answerTimeout = 1500;
+// Turning back after a resume or a rotation rebuilds earlier pages from the start
+// of the book, which can take several seconds in a long file.
+constexpr int64_t resultTimeout = 30000;
 constexpr int64_t searchFor = 20000, searchEvery = 2000;
 
 struct Rgb { uint8_t r, g, b; };
@@ -117,15 +122,17 @@ void collect() {
     }
 }
 
-// Return the status answered for request `id`, or -1 if none has arrived.
+// Return the status answered for request `id`, or -1 if none has arrived. A final
+// result outranks the accepted notice for the same request.
 int answer(uint16_t id, uint32_t *from = nullptr) {
+    int status = -1;
     for (const auto &entry : answers) {
-        if (entry.status >= 0 && entry.id == id) {
-            if (from) *from = entry.from;
-            return entry.status;
-        }
+        if (entry.status < 0 || entry.id != id) continue;
+        if (from) *from = entry.from;
+        if (entry.status != acceptedStatus) return entry.status;
+        status = entry.status;
     }
-    return -1;
+    return status;
 }
 
 struct Key {
@@ -146,6 +153,7 @@ struct Request {
     uint8_t command = 0;
     int64_t started = 0;
     size_t sent = 0;
+    bool accepted = false;
 };
 }
 
@@ -209,16 +217,18 @@ extern "C" void app_main() {
         }
         if (request.active) {
             const size_t schedule = sizeof(resendAt) / sizeof(resendAt[0]);
-            if (request.sent < schedule && t - request.started >= resendAt[request.sent]) {
+            if (!request.accepted && request.sent < schedule &&
+                t - request.started >= resendAt[request.sent]) {
                 send(request.command, request.id);
                 ++request.sent;
             }
             const int status = answer(request.id);
+            if (status == acceptedStatus) request.accepted = true;
             if (status == 1 || status == 0) {
                 light(status ? turned : edge);
                 lightsOut = t + (status ? 150 : 300);
                 request.active = false;
-            } else if (t - request.started >= answerTimeout) {
+            } else if (t - request.started >= (request.accepted ? resultTimeout : answerTimeout)) {
                 ESP_LOGW(tag, "No answer for %s page", request.command == 'N' ? "next" : "previous");
                 light(failed);
                 lightsOut = t + 400;

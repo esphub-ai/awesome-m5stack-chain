@@ -6,7 +6,7 @@ Both devices must join the same Wi-Fi network. The DualKey broadcasts each press
 
 | Key lights | Meaning |
 |---|---|
-| Blue | Sending |
+| Blue | Sending, or waiting while the reader turns the page |
 | Green | The reader turned the page |
 | Amber | The reader is at the first or last page |
 | Red | No reader answered |
