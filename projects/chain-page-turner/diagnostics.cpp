@@ -54,6 +54,7 @@ const char *reasonName(esp_reset_reason_t r) {
     case ESP_RST_DEEPSLEEP: return "deep_sleep";
     case ESP_RST_BROWNOUT: return "brownout";
     case ESP_RST_SDIO: return "sdio";
+    case ESP_RST_USB: return "usb";
     default: return "unknown";
     }
 }

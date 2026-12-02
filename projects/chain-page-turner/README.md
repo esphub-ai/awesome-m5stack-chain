@@ -17,5 +17,5 @@ After joining Wi-Fi the DualKey looks for a reader for 20 seconds and flashes gr
 
 The DualKey reports two EspHub events to help explain unexpected restarts:
 
-- `page_turner.boot` gives the reset reason, battery and USB voltages, charger status and slide switch inputs. `previous` holds the uptime, time since the last key press, battery voltage and press counts recorded just before the restart. It is `null` after a power loss, because the record lives in RTC memory.
+- `page_turner.boot` gives the reset reason, battery and USB voltages, charger status and slide switch inputs. `previous` holds the uptime, time since the last key press, battery voltage and press counts recorded just before the restart. It is `null` after a power loss, because the record lives in RTC memory. A `power_on` reset that still carries `previous` means the 3.3 V rail dipped briefly without switching off.
 - `page_turner.health` repeats the supply readings every 15 seconds with Wi-Fi signal strength, the transmit power ceiling (0.25 dBm steps; 40 is 10 dBm), free heap and press counts.
