@@ -1,5 +1,6 @@
 #include <cstdio>
 #include <cstring>
+#include "diagnostics.h"
 #include "driver/gpio.h"
 #include "eh_agent.h"
 #include "esp_log.h"
@@ -166,6 +167,7 @@ extern "C" void app_main() {
     inputs.pull_up_en = GPIO_PULLUP_ENABLE;
     ESP_ERROR_CHECK(gpio_config(&inputs));
     startLeds();
+    diagnostics::begin();
 
     Key buttons[2];
     // Up to four presses wait while one request is in flight.
@@ -180,7 +182,9 @@ extern "C" void app_main() {
         const int64_t t = nowMs();
         collect();
         for (int i = 0; i < 2; ++i) {
-            if (buttons[i].pressed(keys[i], t) && queued < sizeof(queue)) queue[queued++] = i ? 'N' : 'P';
+            if (!buttons[i].pressed(keys[i], t)) continue;
+            diagnostics::notePress(t);
+            if (queued < sizeof(queue)) queue[queued++] = i ? 'N' : 'P';
         }
 
         if (searching && eh_connected()) {
@@ -230,6 +234,7 @@ extern "C" void app_main() {
                 request.active = false;
             } else if (t - request.started >= (request.accepted ? resultTimeout : answerTimeout)) {
                 ESP_LOGW(tag, "No answer for %s page", request.command == 'N' ? "next" : "previous");
+                diagnostics::noteFailure();
                 light(failed);
                 lightsOut = t + 400;
                 request.active = false;
@@ -239,6 +244,7 @@ extern "C" void app_main() {
             light(off);
             lightsOut = 0;
         }
+        diagnostics::poll(t);
         vTaskDelay(pdMS_TO_TICKS(5));
     }
 }

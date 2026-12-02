@@ -47,6 +47,9 @@ BOARDS = {
         "flash_mb": 8,
         "flash_bus": "quad",
         "m5_board_id": 147,
+        # The DualKey resets during Wi-Fi association and bulk transfers at the 20 dBm
+        # default, even on USB power. 10 dBm, the Kconfig minimum, keeps it connected.
+        "sdkconfig": ["CONFIG_ESP_PHY_MAX_WIFI_TX_POWER=10"],
     },
 }
 
@@ -199,6 +202,7 @@ def build_project(
 
     sdkconfig_defaults = app_project / "sdkconfig.defaults"
     with sdkconfig_defaults.open("a", encoding="utf-8") as defaults:
+        defaults.write("".join(f"\n{line}" for line in board.get("sdkconfig", [])) + "\n")
         project_defaults = project_dir / "sdkconfig.defaults"
         if project_defaults.is_file():
             defaults.write("\n" + project_defaults.read_text(encoding="utf-8") + "\n")
