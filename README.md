@@ -17,7 +17,7 @@ EspHub projects and firmware examples for the **M5Stack Chain** series (`m5stack
 | [chain-page-turner](projects/chain-page-turner) | Chain Page Turner | `m5stack/chain-dualkey` | `477643f2-b5cf-4ba1-9a7f-b4b2d9262a81` |
 | [chain-snake](projects/chain-snake) | Chain Snake | `m5stack/chain-dualkey` | `36aed920-316c-40ad-bd20-6156c71e0301` |
 | `factory-demo` | Chain DualKey Factory Demo | `m5stack/chain-dualkey` | `54214416-3177-45fb-914a-e4a2413eb5f7` |
-| `xiaozhi` | XiaoZhi AI Voice Assistant | `m5stack/chain-captain` | `5a48110c-d42f-435e-97f5-ca40ef9727b0` |
+| `xiaozhi` | XiaoZhi AI Voice Assistant | `m5stack/chain-captain` | `a75642a4-3cf4-4cd9-aace-cf740ed79418` |
 
 ## Local Validation & Build
 
