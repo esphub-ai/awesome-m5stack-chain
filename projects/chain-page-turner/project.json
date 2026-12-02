@@ -1,0 +1,11 @@
+{
+  "id": "477643f2-b5cf-4ba1-9a7f-b4b2d9262a81",
+  "name": "Chain Page Turner",
+  "description": "Turn pages on a PaperS3 sdcard-reader over Wi-Fi with the two Chain DualKey keys: KEY1 goes back, KEY2 goes forward. The key LEDs show whether the reader answered.",
+  "boards": [
+    "m5stack/chain-dualkey"
+  ],
+  "tags": [
+    "remote"
+  ]
+}
