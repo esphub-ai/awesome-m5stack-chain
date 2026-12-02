@@ -1,5 +1,5 @@
 {
-  "id": "5a48110c-d42f-435e-97f5-ca40ef9727b0",
+  "id": "a75642a4-3cf4-4cd9-aace-cf740ed79418",
   "name": "XiaoZhi AI Voice Assistant",
   "description": "EspHub port of 78/xiaozhi-esp32 (commit 9f0dafb2) for M5Stack Chain Captain. Run the open-source XiaoZhi MCP AI voice assistant on M5Stack Chain Captain with the 240x240 JD9853A display, ES8311 audio codec, M5IOE1/M5PM1 power management, and WebSocket/MQTT protocols.",
   "boards": [
@@ -19,5 +19,6 @@
     {
       "file": "images/screen3.png"
     }
-  ]
+  ],
+  "sync_metadata": false
 }
