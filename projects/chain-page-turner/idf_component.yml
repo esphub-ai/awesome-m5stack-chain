@@ -1,2 +1,4 @@
 dependencies:
   espressif/led_strip: ^2.5.3
+  dualkey_probe:
+    path: "${EH_PROJECT_DIR}/dualkey_probe"
