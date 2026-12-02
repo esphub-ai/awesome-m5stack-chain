@@ -1,7 +1,7 @@
 {
   "id": "b35ec437-8308-4f7f-b37b-3d306a325fe4",
   "name": "Chain Captain Factory Demo",
-  "description": "Run the official M5Stack Chain Captain user demo: app launcher, Chain IoT bus explorer with EzData cloud sync, Pomodoro timer, IMU bubble level, IR remote copy, voice recorder, and settings with Wi-Fi portal, RTC, RGB and controls tests.",
+  "description": "EspHub port of m5stack/M5Chain-Captain-UserDemo (commit d73c3b2b) for M5Stack Chain Captain. Run the official M5Stack Chain Captain user demo: app launcher, Chain IoT bus explorer with EzData cloud sync, Pomodoro timer, IMU bubble level, IR remote copy, voice recorder, and settings with Wi-Fi portal, RTC, RGB and controls tests.",
   "boards": [
     "m5stack/chain-captain"
   ],
