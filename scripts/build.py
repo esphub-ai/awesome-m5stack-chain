@@ -48,7 +48,7 @@ BOARDS = {
         "flash_bus": "quad",
         "m5_board_id": 147,
         # The DualKey resets during Wi-Fi association and bulk transfers at the 20 dBm
-        # default. M5Stack's own DualKey firmware transmits at 10 dBm.
+        # default, even on USB power. 10 dBm, the Kconfig minimum, keeps it connected.
         "sdkconfig": ["CONFIG_ESP_PHY_MAX_WIFI_TX_POWER=10"],
     },
 }
