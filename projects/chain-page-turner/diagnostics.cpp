@@ -90,9 +90,9 @@ void sendHealth(int64_t now) {
     char json[320];
     std::snprintf(json, sizeof(json),
                   "{\"uptime_s\":%lld,\"battery_mv\":%d,\"vbus_mv\":%d,\"charge_mv\":%d,\"switch\":[%d,%d],"
-                  "\"rssi\":%d,\"heap_free\":%u,\"heap_min\":%u,\"presses\":%lu,\"failures\":%lu}",
+                  "\"rssi\":%d,\"tx_power\":%d,\"heap_free\":%u,\"heap_min\":%u,\"presses\":%lu,\"failures\":%lu}",
                   static_cast<long long>(now / 1000), latest.battery_mv, latest.vbus_mv, latest.charge_mv,
-                  latest.switch_1, latest.switch_2, latest.rssi,
+                  latest.switch_1, latest.switch_2, latest.rssi, latest.tx_power,
                   static_cast<unsigned>(heap_caps_get_free_size(MALLOC_CAP_8BIT)),
                   static_cast<unsigned>(heap_caps_get_minimum_free_size(MALLOC_CAP_8BIT)),
                   static_cast<unsigned long>(presses), static_cast<unsigned long>(failures));

@@ -86,4 +86,6 @@ void dualkey_probe_read(dualkey_probe_t *out)
     out->switch_2 = gpio_get_level(SWITCH_2_GPIO);
     wifi_ap_record_t ap;
     out->rssi = esp_wifi_sta_get_ap_info(&ap) == ESP_OK ? ap.rssi : 0;
+    int8_t power = 0;
+    out->tx_power = esp_wifi_get_max_tx_power(&power) == ESP_OK ? power : 0;
 }

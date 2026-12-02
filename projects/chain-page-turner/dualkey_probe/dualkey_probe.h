@@ -14,6 +14,7 @@ typedef struct {
     int switch_1;    // Slide switch input on GPIO8.
     int switch_2;    // Slide switch input on GPIO7.
     int rssi;        // dBm of the joined access point, or 0 when not associated.
+    int tx_power;    // Wi-Fi transmit power ceiling in 0.25 dBm steps, or 0 before Wi-Fi starts.
 } dualkey_probe_t;
 
 void dualkey_probe_begin(void);
