@@ -1,5 +1,5 @@
 {
-  "id": "00000000-0000-4000-8000-000000000001",
+  "id": "d42e027f-28ca-4f94-85b5-80a021173c76",
   "name": "Claude Desktop Buddy",
   "description": "EspHub port of espressif/esp-desktop-buddy (commit b6bac05d) for M5Stack Chain DualKey. Connects to Claude Desktop (Developer Mode -> Hardware Buddy) over Bluetooth Low Energy Nordic UART Service, or to Codex Desktop via community BLE buddy bridges. Left mechanical key denies permission prompts, right key approves once, and onboard WS2812 RGB LEDs signal pairing and prompt attention.",
   "boards": [
