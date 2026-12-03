@@ -16,6 +16,7 @@ EspHub projects and firmware examples for the **M5Stack Chain** series (`m5stack
 | [chain-candle](projects/chain-candle) | Chain Candle | `m5stack/chain-dualkey` | `ce20f14b-c169-4f1c-af8a-733e75947dc9` |
 | [chain-page-turner](projects/chain-page-turner) | Chain Page Turner | `m5stack/chain-dualkey` | `477643f2-b5cf-4ba1-9a7f-b4b2d9262a81` |
 | [chain-snake](projects/chain-snake) | Chain Snake | `m5stack/chain-dualkey` | `36aed920-316c-40ad-bd20-6156c71e0301` |
+| `claude-desktop-buddy` | Claude Desktop Buddy | `m5stack/chain-dualkey` | `00000000-0000-4000-8000-000000000001` |
 | `factory-demo` | Chain DualKey Factory Demo | `m5stack/chain-dualkey` | `54214416-3177-45fb-914a-e4a2413eb5f7` |
 | `xiaozhi` | XiaoZhi AI Voice Assistant | `m5stack/chain-captain` | `a75642a4-3cf4-4cd9-aace-cf740ed79418` |
 
