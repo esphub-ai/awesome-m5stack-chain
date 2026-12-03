@@ -1,0 +1,3 @@
+dependencies:
+  claude_buddy_dualkey:
+    path: "${EH_PROJECT_DIR}/claude_buddy_dualkey"

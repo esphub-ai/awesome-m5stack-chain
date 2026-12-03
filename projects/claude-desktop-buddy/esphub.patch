@@ -1,0 +1,22 @@
+diff --git a/examples/common/components/example_app_helpers/src/example_app_helpers.c b/examples/common/components/example_app_helpers/src/example_app_helpers.c
+--- a/examples/common/components/example_app_helpers/src/example_app_helpers.c
++++ b/examples/common/components/example_app_helpers/src/example_app_helpers.c
+@@ -315,17 +315,7 @@ uint32_t example_progress_level(uint64_t tokens)
+ 
+ esp_err_t example_init_nvs(void)
+ {
+-    esp_err_t err = nvs_flash_init();
+-
+-    if (err == ESP_ERR_NVS_NO_FREE_PAGES || err == ESP_ERR_NVS_NEW_VERSION_FOUND) {
+-        err = nvs_flash_erase();
+-        if (err != ESP_OK) {
+-            return err;
+-        }
+-        err = nvs_flash_init();
+-    }
+-
+-    return err;
++    return nvs_flash_init();
+ }
+ 
+ void example_restore_persisted_string(const char *nvs_ns,

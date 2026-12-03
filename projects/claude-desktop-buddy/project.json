@@ -1,0 +1,24 @@
+{
+  "id": "d42e027f-28ca-4f94-85b5-80a021173c76",
+  "name": "Claude Desktop Buddy",
+  "description": "EspHub port of espressif/esp-desktop-buddy (commit b6bac05d) for M5Stack Chain DualKey. Connects to Claude Desktop (Developer Mode -> Hardware Buddy) over Bluetooth Low Energy Nordic UART Service, or to Codex Desktop via community BLE buddy bridges. Left mechanical key denies permission prompts, right key approves once, and onboard WS2812 RGB LEDs signal pairing and prompt attention.",
+  "boards": [
+    "m5stack/chain-dualkey"
+  ],
+  "upstream": "https://github.com/espressif/esp-desktop-buddy/tree/b6bac05db208717676e70180e5269d79f32b2d68/examples/m5_dualkey_headless",
+  "tags": [
+    "ai",
+    "ble"
+  ],
+  "author_id": "espressif",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/advertising.png"
+    }
+  ],
+  "sync_metadata": false
+}

@@ -1,0 +1,5 @@
+dependencies:
+  espressif/cjson:
+    version: "1.7.19~2"
+  espressif/led_strip:
+    version: "^3.0.3"
