@@ -2,6 +2,15 @@
 
 EspHub projects and firmware examples for the **M5Stack Chain** series (`m5stack/chain-captain`, `m5stack/chain-dualkey`).
 
+## On EspHub
+
+[EspHub](https://esphub.ai) gives coding agents such as Claude Code, Codex, and Cursor MCP tools to build, wirelessly OTA-flash, roll back, and remotely access ESP32 boards. The projects in this repository are published to the EspHub catalog and can be installed over the air.
+
+- **Board pages:** [M5Stack Chain Captain](https://esphub.ai/boards/m5stack/chain-captain) · [M5Stack Chain DualKey](https://esphub.ai/boards/m5stack/chain-dualkey)
+- **Project pages:** [Chain DualKey Factory Demo](https://esphub.ai/projects/chain-dualkey-factory-demo) · [Chain Candle](https://esphub.ai/projects/chain-candle) · [Chain Captain Factory Demo](https://esphub.ai/projects/chain-captain-factory-demo) · [Chain Snake](https://esphub.ai/projects/chain-snake) · [Claude Desktop Buddy](https://esphub.ai/projects/claude-desktop-buddy) · [Xiaozhi AI Voice Assistant](https://esphub.ai/projects/xiaozhi-ai-voice-assistant)
+- **Compare:** [ESP32-S3 boards with display](https://esphub.ai/boards/best/esp32-s3-display) · [ESP32 boards for voice & AI assistants](https://esphub.ai/boards/best/esp32-voice-ai) · [Battery-powered ESP32 boards](https://esphub.ai/boards/best/esp32-battery)
+- **Browse:** [All M5Stack boards](https://esphub.ai/boards/m5stack) · [All ESP32 boards](https://esphub.ai/boards) · [All projects](https://esphub.ai/projects)
+
 ## Supported Boards
 
 | Board ID | Model | SoC | Flash | PSRAM | `m5_board_id` |
